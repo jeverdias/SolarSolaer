@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revisão do Formulário — Energia Solar</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f4f8;
+    color: #1a1a1a;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container { max-width: 780px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  header h1 { font-size: 1.4rem; font-weight: 700; color: #1a3a2a; margin-bottom: 6px; }
+  header p { font-size: 0.875rem; color: #555; line-height: 1.6; }
+
+  .aviso {
+    background: #fff8e1;
+    border: 1.5px solid #ffe082;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    font-size: 0.875rem;
+    color: #5a4000;
+    line-height: 1.6;
+  }
+
+  .bloco {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  .bloco-header {
+    background: #1a3a2a;
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .bloco-preview {
+    padding: 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fdf9;
+  }
+
+  /* Mini preview do formulário */
+  .mini-form { display: grid; gap: 10px; }
+  .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mini-field label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 3px;
+  }
+  .mini-field .fake-input {
+    background: #fff;
+    border: 1.5px solid #d1d9e0;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    color: #aaa;
+    min-height: 34px;
+  }
+  .mini-field .fake-input.select::after { content: ' ▾'; }
+  .mini-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .mini-chip {
+    background: #fff;
+    border: 1.5px solid #d1d9e0;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    color: #666;
+  }
+  .mini-chip.destaque {
+    background: #eafbf2;
+    border-color: #27ae60;
+    color: #1a3a2a;
+    font-weight: 600;
+  }
+  .mini-upload {
+    border: 2px dashed #b2d8c0;
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    background: #f8fdf9;
+    font-size: 0.78rem;
+    color: #777;
+  }
+  .mini-textarea {
+    background: #fff;
+    border: 1.5px solid #d1d9e0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    color: #aaa;
+    min-height: 52px;
+    width: 100%;
+  }
+
+  .bloco-comentario { padding: 1.25rem; }
+  .bloco-comentario label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1a3a2a;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .bloco-comentario textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #d1d9e0;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: #1a1a1a;
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .bloco-comentario textarea:focus {
+    outline: none;
+    border-color: #27ae60;
+    box-shadow: 0 0 0 3px rgba(39,174,96,0.12);
+  }
+  .bloco-comentario textarea::placeholder { color: #aaa; }
+
+  .bloco-geral {
+    background: #fff;
+    border-radius: 14px;
+    border: 2px dashed #b2d8c0;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .bloco-geral label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1a3a2a;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .bloco-geral textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #d1d9e0;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: #1a1a1a;
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+  }
+  .bloco-geral textarea:focus {
+    outline: none;
+    border-color: #27ae60;
+    box-shadow: 0 0 0 3px rgba(39,174,96,0.12);
+  }
+
+  .btn-enviar {
+    width: 100%;
+    padding: 1rem;
+    background: #27ae60;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-enviar:hover { opacity: 0.9; }
+
+  #msg-ok {
+    display: none;
+    background: #eafbf2;
+    border: 1.5px solid #27ae60;
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-align: center;
+    margin-top: 1rem;
+    color: #1a3a2a;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div style="font-size:2rem;margin-bottom:6px;">☀️</div>
+    <h1>Revisão do Formulário de Captação Solar</h1>
+    <p>Veja cada seção do formulário abaixo e escreva suas sugestões.<br>Ao final, clique em <strong>Enviar sugestões</strong>.</p>
+  </header>
+
+  <div class="aviso">
+    💡 <strong>Para o responsável:</strong> Este é o rascunho atual do formulário de captação de clientes para energia solar. Analise cada bloco e indique o que está faltando, o que deve ser removido ou alterado.
+  </div>
+
+  <form action="https://formsubmit.co/jeverdias@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="☀️ Sugestões para o formulário solar" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="_template" value="table" />
+
+    <!-- BLOCO 1 -->
+    <div class="bloco">
+      <div class="bloco-header">📋 Seção 1 — Dados do Cliente</div>
+      <div class="bloco-preview">
+        <div class="mini-form">
+          <div class="mini-field">
+            <label>Nome completo *</label>
+            <div class="fake-input">Ex: João da Silva</div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-field">
+              <label>Telefone / WhatsApp *</label>
+              <div class="fake-input">(75) 9 9999-9999</div>
+            </div>
+            <div class="mini-field">
+              <label>E-mail</label>
+              <div class="fake-input">joao@email.com</div>
+            </div>
+          </div>
+          <div class="mini-field">
+            <label>Endereço completo *</label>
+            <div class="fake-input">Rua, número, bairro, cidade</div>
+          </div>
+        </div>
+      </div>
+      <div class="bloco-comentario">
+        <label>✏️ Sua sugestão para esta seção</label>
+        <textarea name="secao_1_dados_cliente" placeholder="Ex: Adicionar CPF para análise de crédito... / Tirar e-mail, clientes da região não usam muito..."></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO 2 -->
+    <div class="bloco">
+      <div class="bloco-header">⚡ Seção 2 — Consumo de Energia</div>
+      <div class="bloco-preview">
+        <div class="mini-form">
+          <div class="mini-row">
+            <div class="mini-field">
+              <label>Valor médio da conta (R$) *</label>
+              <div class="fake-input">Ex: 350</div>
+            </div>
+            <div class="mini-field">
+              <label>Consumo médio (kWh)</label>
+              <div class="fake-input">Ex: 280</div>
+            </div>
+          </div>
+          <div class="mini-field">
+            <label>Tipo de ligação *</label>
+            <div class="mini-chips">
+              <span class="mini-chip destaque">Monofásico</span>
+              <span class="mini-chip">Bifásico</span>
+              <span class="mini-chip">Trifásico</span>
+              <span class="mini-chip">Não sei</span>
+            </div>
+          </div>
+          <div class="mini-field">
+            <label>Foto da última conta de luz *</label>
+            <div class="mini-upload">📄 Clique para enviar foto ou PDF da conta</div>
+          </div>
+        </div>
+      </div>
+      <div class="bloco-comentario">
+        <label>✏️ Sua sugestão para esta seção</label>
+        <textarea name="secao_2_consumo" placeholder="Ex: Pedir também o número do cliente Coelba... / A foto da conta é mesmo obrigatória?..."></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO 3 -->
+    <div class="bloco">
+      <div class="bloco-header">🏠 Seção 3 — Estrutura do Imóvel</div>
+      <div class="bloco-preview">
+        <div class="mini-form">
+          <div class="mini-row">
+            <div class="mini-field">
+              <label>Tipo de imóvel *</label>
+              <div class="fake-input select">Residencial — Casa</div>
+            </div>
+            <div class="mini-field">
+              <label>Imóvel próprio ou alugado? *</label>
+              <div class="mini-chips">
+                <span class="mini-chip destaque">Próprio</span>
+                <span class="mini-chip">Alugado</span>
+                <span class="mini-chip">Financiado</span>
+              </div>
+            </div>
+          </div>
+          <div class="mini-field">
+            <label>Tipo de telhado *</label>
+            <div class="fake-input select">Cerâmico (telha de barro)</div>
+          </div>
+          <div class="mini-field">
+            <label>Espaço disponível *</label>
+            <div class="mini-chips">
+              <span class="mini-chip">Telhado com área livre</span>
+              <span class="mini-chip">Solo / área descoberta</span>
+              <span class="mini-chip">Espaço reduzido</span>
+            </div>
+          </div>
+          <div class="mini-field">
+            <label>Sombreamento</label>
+            <div class="mini-chips">
+              <span class="mini-chip">Sol o dia todo</span>
+              <span class="mini-chip">Sombra parcial</span>
+              <span class="mini-chip">Muito sombreado</span>
+            </div>
+          </div>
+          <div class="mini-field">
+            <label>Idade do telhado</label>
+            <div class="fake-input select">5 a 15 anos (bom estado)</div>
+          </div>
+        </div>
+      </div>
+      <div class="bloco-comentario">
+        <label>✏️ Sua sugestão para esta seção</label>
+        <textarea name="secao_3_imovel" placeholder="Ex: Perguntar se o telhado precisaria de reforma antes... / Adicionar orientação do telhado (norte, sul, leste, oeste)..."></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO 4 -->
+    <div class="bloco">
+      <div class="bloco-header">🔮 Seção 4 — Hábitos e Planos Futuros</div>
+      <div class="bloco-preview">
+        <div class="mini-form">
+          <div class="mini-field">
+            <label>Pretende aumentar o consumo em breve?</label>
+            <div class="mini-chips">
+              <span class="mini-chip">Comprar ar-condicionado</span>
+              <span class="mini-chip">Carro elétrico</span>
+              <span class="mini-chip">Piscina / aquecedor</span>
+              <span class="mini-chip">Ampliar o imóvel</span>
+              <span class="mini-chip">Nenhum plano</span>
+            </div>
+          </div>
+          <div class="mini-field">
+            <label>Horário de maior consumo</label>
+            <div class="mini-chips">
+              <span class="mini-chip">Dia (trabalha em casa)</span>
+              <span class="mini-chip destaque">Noite (fora o dia todo)</span>
+              <span class="mini-chip">Equilibrado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bloco-comentario">
+        <label>✏️ Sua sugestão para esta seção</label>
+        <textarea name="secao_4_habitos" placeholder="Ex: Esta seção é desnecessária para o primeiro contato... / Adicionar pergunta sobre gerador ou nobreak..."></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO 5 -->
+    <div class="bloco">
+      <div class="bloco-header">💰 Seção 5 — Perfil Financeiro e Motivação</div>
+      <div class="bloco-preview">
+        <div class="mini-form">
+          <div class="mini-field">
+            <label>Forma de pagamento preferida *</label>
+            <div class="mini-chips">
+              <span class="mini-chip">À vista</span>
+              <span class="mini-chip destaque">Financiamento solar</span>
+              <span class="mini-chip">Cartão de crédito</span>
+              <span class="mini-chip">Consórcio</span>
+            </div>
+          </div>
+          <div class="mini-field">
+            <label>Principal motivação *</label>
+            <div class="mini-chips">
+              <span class="mini-chip destaque">Reduzir a conta agora</span>
+              <span class="mini-chip">Valorizar o imóvel</span>
+              <span class="mini-chip">Sustentabilidade</span>
+              <span class="mini-chip">Independência energética</span>
+            </div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-field">
+              <label>Prazo para instalar</label>
+              <div class="fake-input select">O mais rápido possível</div>
+            </div>
+            <div class="mini-field">
+              <label>Como nos conheceu?</label>
+              <div class="fake-input select">Indicação de amigo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bloco-comentario">
+        <label>✏️ Sua sugestão para esta seção</label>
+        <textarea name="secao_5_financeiro" placeholder="Ex: Adicionar faixa de renda para análise de crédito... / Tirar a pergunta de motivação, é muito pessoal..."></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO GERAL -->
+    <div class="bloco-geral">
+      <label>💬 Sugestão geral — o que mais falta ou precisa mudar?</label>
+      <textarea name="sugestao_geral" placeholder="Ex: Falta perguntar o número de pessoas na casa... / O formulário está muito longo para um primeiro contato... / Adicionar campo de renda familiar..."></textarea>
+    </div>
+
+    <button type="submit" class="btn-enviar">✅ Enviar sugestões</button>
+    <div id="msg-ok">Sugestões enviadas! Obrigado.</div>
+
+  </form>
+</div>
+</body>
+</html>
